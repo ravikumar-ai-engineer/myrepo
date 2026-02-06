@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff4f7b, #ff7eb3);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #ff6f91;
+            padding: 35px 30px;
+            border-radius: 22px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin-top: 15px;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .yes {
+            background: #ff3d68;
+            color: #fff;
+        }
+
+        .no {
+            background: #222;
+            color: #fff;
+            position: relative;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1 -->
+    <div class="card" id="page1">
+        <h1>Hey My ❤️</h1>
+
+        <p>
+            Every smile of yours feels like home.
+            Every moment with you feels like magic.
+            And today… I just have one important question.
+        </p>
+
+        <h2>Will you be my Valentine? 💖</h2>
+
+        <div class="buttons">
+            <button class="yes" onclick="yesClick()">Yes ❤️</button>
+            <button class="no" id="noBtn">No 💔</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="card hidden" id="page2">
+        <h1>🎉 CONGRATULATIONS 🎉</h1>
+
+        <p>
+            You are officially, proudly, and forever
+            💕 The Valentine of 💕
+        </p>
+
+        <h2>Mine ❤️</h2>
+
+        <p>
+            I choose you today.
+            I’ll choose you tomorrow.
+            And I’ll keep choosing you — always.
+        </p>
+
+        <h3>Happy Valentine’s Day 💖</h3>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+
+        noBtn.addEventListener("mouseover", () => {
+            const x = Math.random() * 180 - 90;
+            const y = Math.random() * 180 - 90;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        function yesClick() {
+            document.getElementById("page1").classList.add("hidden");
+            document.getElementById("page2").classList.remove("hidden");
+        }
+    </script>
+
+</body>
+
+</html>
